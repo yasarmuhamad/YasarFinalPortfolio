@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T. Muhamad Yasar | Digital Marketing Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-black: #0a0a0a;
+            --bg-dark: #111111;
+            --bg-card: #1a1a1a;
+            --yellow-primary: #f5c518;
+            --yellow-glow: rgba(245, 197, 24, 0.3);
+            --yellow-bright: rgba(245, 197, 24, 0.6);
+            --white: #ffffff;
+            --white-dim: #e0e0e0;
+            --gray: #888888;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white-dim);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: var(--yellow-primary); border-radius: 3px; }
+
+        /* ========== ANIMATED BACKGROUND PARTICLES ========== */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: var(--yellow-primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ========== NAV ========== */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(10,10,10,0.96);
+            backdrop-filter: blur(10px);
+            z-index: 1000; padding: 1rem 5%;
+            border-bottom: 1px solid rgba(245,197,24,0.15);
+            animation: slideDown 0.8s ease-out;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 1.8rem; 
+            color: var(--yellow-primary); 
+            text-decoration: none; 
+            letter-spacing: 3px; 
+            position: relative;
+            overflow: hidden;
+        }
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: -100%;
+            width: 100%; height: 2px;
+            background: var(--yellow-primary);
+            animation: logoSlide 3s ease-in-out infinite;
+        }
+        @keyframes logoSlide {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { 
+            color: var(--white-dim); 
+            text-decoration: none; 
+            font-weight: 500; 
+            transition: all 0.3s; 
+            font-size: 0.9rem; 
+            letter-spacing: 0.5px; 
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--yellow-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--yellow-primary); }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu { display: none; color: var(--yellow-primary); font-size: 1.5rem; cursor: pointer; }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 6rem 5% 4rem; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--yellow-glow) 0%, transparent 70%);
+            opacity: 0.3; animation: pulse 5s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245,197,24,0.1) 0%, transparent 70%);
+            animation: pulse 7s ease-in-out infinite reverse;
+        }
+        @keyframes pulse { 
+            0%,100% { transform: scale(1); opacity: 0.3; } 
+            50% { transform: scale(1.1); opacity: 0.5; } 
+        }
+
+        .hero-content { 
+            max-width: 1200px; width: 100%; 
+            display: grid; grid-template-columns: 1fr 1fr; 
+            gap: 4rem; align-items: center; 
+            position: relative; z-index: 1;
+        }
+        .hero-text h1 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 5rem; 
+            line-height: 1; 
+            margin-bottom: 0.5rem; 
+            color: var(--white); 
+            letter-spacing: 2px; 
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-text .highlight { 
+            color: var(--yellow-primary); 
+            display: inline-block;
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px var(--yellow-glow); }
+            to { text-shadow: 0 0 30px var(--yellow-bright), 0 0 60px var(--yellow-glow); }
+        }
+        .hero-text .subtitle { 
+            font-size: 1rem; 
+            color: var(--yellow-primary); 
+            margin-bottom: 1.5rem; 
+            font-weight: 600; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        .hero-text p { 
+            font-size: 1rem; 
+            margin-bottom: 2rem; 
+            color: var(--gray); 
+            line-height: 1.8; 
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        .cta-buttons { 
+            display: flex; 
+            gap: 1rem; 
+            flex-wrap: wrap; 
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        .btn { 
+            padding: 0.9rem 2rem; 
+            border-radius: 4px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            display: inline-block; 
+            border: 2px solid var(--yellow-primary); 
+            font-size: 0.9rem; 
+            letter-spacing: 1px; 
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before { left: 100%; }
+        .btn-primary { 
+            background: var(--yellow-primary); 
+            color: var(--bg-black); 
+        }
+        .btn-primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 30px var(--yellow-glow); 
+        }
+        .btn-secondary { 
+            background: transparent; 
+            color: var(--yellow-primary); 
+        }
+        .btn-secondary:hover { 
+            background: var(--yellow-primary); 
+            color: var(--bg-black); 
+        }
+
+        .hero-stats { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 1rem; 
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+        .stat-card { 
+            background: var(--bg-card); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            text-align: center; 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--yellow-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover::before { transform: scaleX(1); }
+        .stat-card:hover { 
+            transform: translateY(-4px); 
+            border-color: var(--yellow-primary); 
+            box-shadow: 0 8px 25px var(--yellow-glow); 
+        }
+        .stat-number { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 3rem; 
+            color: var(--yellow-primary); 
+            display: block; 
+            letter-spacing: 2px; 
+            animation: countUp 2s ease-out;
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-label { 
+            font-size: 0.8rem; 
+            color: var(--gray); 
+            margin-top: 0.3rem; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+        }
+
+        /* ========== SECTIONS ========== */
+        section { padding: 5rem 5%; position: relative; }
+        .section-header { 
+            text-align: center; 
+            margin-bottom: 3rem; 
+        }
+        .section-header h2 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 3rem; 
+            color: var(--yellow-primary); 
+            letter-spacing: 3px; 
+            margin-bottom: 0.5rem; 
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 50%;
+            transform: translateX(-50%);
+            width: 60px; height: 3px;
+            background: var(--yellow-primary);
+            animation: expandWidth 1s ease-out;
+        }
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+        .section-header p { 
+            color: var(--gray); 
+            font-size: 0.95rem; 
+            letter-spacing: 1px; 
+            margin-top: 1rem;
+        }
+
+        /* ========== ABOUT ========== */
+        .about { background: var(--bg-dark); }
+        .about-content { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 4rem; 
+            align-items: start; 
+        }
+        .about-text h3 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 2rem; 
+            color: var(--white); 
+            margin-bottom: 1rem; 
+            letter-spacing: 2px; 
+        }
+        .about-text p { 
+            margin-bottom: 1rem; 
+            color: var(--gray); 
+            font-size: 0.95rem; 
+        }
+
+        .skills-section { margin-top: 1rem; }
+        .skills-title { 
+            font-size: 0.75rem; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            color: var(--yellow-primary); 
+            margin-bottom: 1rem; 
+        }
+        .skills-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 0.75rem; 
+        }
+        .skill-item { 
+            background: var(--bg-card); 
+            padding: 1rem; 
+            border-radius: 6px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            border-left: 3px solid var(--yellow-primary); 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 100%;
+            background: rgba(245,197,24,0.05);
+            transition: width 0.3s;
+            z-index: 0;
+        }
+        .skill-item:hover::after { width: 100%; }
+        .skill-item:hover { 
+            border-color: var(--yellow-primary); 
+            transform: translateX(4px); 
+        }
+        .skill-item h4 { 
+            color: var(--white); 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            margin-bottom: 0.3rem; 
+            position: relative;
+            z-index: 1;
+        }
+        .skill-item p { 
+            font-size: 0.75rem; 
+            color: var(--gray); 
+            position: relative;
+            z-index: 1;
+        }
+
+        .tools-section { margin-top: 2rem; }
+        .tools-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 0.75rem; 
+        }
+        .tool-tag { 
+            background: rgba(245,197,24,0.1); 
+            border: 1px solid rgba(245,197,24,0.3); 
+            color: var(--yellow-primary); 
+            padding: 0.4rem 0.9rem; 
+            border-radius: 20px; 
+            font-size: 0.8rem; 
+            font-weight: 500; 
+            transition: all 0.3s; 
+            cursor: pointer;
+        }
+        .tool-tag:hover { 
+            background: var(--yellow-primary); 
+            color: var(--bg-black); 
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px var(--yellow-glow);
+        }
+
+        /* ========== EDUCATION & CERTS ========== */
+        .edu-certs { background: var(--bg-black); }
+        .edu-certs-grid { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 3rem; 
+        }
+        .edu-block h3, .cert-block h3 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 1.8rem; 
+            color: var(--white); 
+            letter-spacing: 2px; 
+            margin-bottom: 1.5rem; 
+        }
+        .edu-item, .cert-item { 
+            background: var(--bg-card); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            margin-bottom: 1rem; 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .edu-item::before, .cert-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 0;
+            background: var(--yellow-primary);
+            transition: height 0.3s;
+        }
+        .edu-item:hover::before, .cert-item:hover::before { height: 100%; }
+        .edu-item:hover, .cert-item:hover { 
+            border-color: var(--yellow-primary); 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(245,197,24,0.1);
+        }
+        .edu-item h4, .cert-item h4 { 
+            color: var(--yellow-primary); 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            margin-bottom: 0.3rem; 
+        }
+        .edu-item .inst, .cert-item .inst { 
+            color: var(--white-dim); 
+            font-size: 0.85rem; 
+        }
+        .edu-item .year, .cert-item .year { 
+            color: var(--gray); 
+            font-size: 0.8rem; 
+            margin-top: 0.3rem; 
+        }
+        .cert-badge { 
+            display: inline-block; 
+            background: rgba(245,197,24,0.15); 
+            color: var(--yellow-primary); 
+            padding: 0.2rem 0.6rem; 
+            border-radius: 3px; 
+            font-size: 0.7rem; 
+            font-weight: 700; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+            margin-top: 0.5rem; 
+            transition: all 0.3s;
+        }
+        .cert-badge:hover {
+            background: var(--yellow-primary);
+            color: var(--bg-black);
+        }
+
+        /* ========== EXPERIENCE ========== */
+        .experience { background: var(--bg-dark); }
+        .timeline { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            position: relative; 
+        }
+        .timeline::before { 
+            content: ''; 
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 2px; 
+            height: 100%; 
+            background: linear-gradient(to bottom, var(--yellow-primary), rgba(245,197,24,0.1));
+            animation: lineGrow 2s ease-out;
+        }
+        @keyframes lineGrow {
+            from { height: 0; }
+            to { height: 100%; }
+        }
+        .timeline-item { 
+            margin-bottom: 3rem; 
+            position: relative; 
+            width: 50%; 
+            padding: 0 2.5rem; 
+        }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        .timeline-dot { 
+            position: absolute; 
+            width: 16px; height: 16px; 
+            background: var(--yellow-primary); 
+            border-radius: 50%; 
+            top: 8px; 
+            box-shadow: 0 0 15px var(--yellow-glow);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 15px var(--yellow-glow); }
+            50% { box-shadow: 0 0 25px var(--yellow-bright), 0 0 40px var(--yellow-glow); }
+        }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+        .timeline-content { 
+            background: var(--bg-card); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--yellow-primary);
+            transition: width 0.3s;
+        }
+        .timeline-content:hover::after { width: 100%; }
+        .timeline-content:hover { 
+            border-color: var(--yellow-primary); 
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245,197,24,0.1);
+        }
+        .timeline-content h3 { 
+            color: var(--white); 
+            font-size: 1rem; 
+            font-weight: 700; 
+            margin-bottom: 0.3rem; 
+        }
+        .timeline-content .company { 
+            color: var(--yellow-primary); 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+        }
+        .timeline-content .date { 
+            color: var(--gray); 
+            font-size: 0.8rem; 
+            margin-bottom: 1rem; 
+            display: block; 
+            margin-top: 0.2rem; 
+        }
+        .timeline-content ul { list-style: none; padding: 0; }
+        .timeline-content li { 
+            margin-bottom: 0.4rem; 
+            padding-left: 1rem; 
+            position: relative; 
+            color: var(--gray); 
+            font-size: 0.85rem; 
+        }
+        .timeline-item:nth-child(odd) .timeline-content li { padding-left: 0; padding-right: 1rem; text-align: right; }
+        .timeline-item:nth-child(odd) .timeline-content li::before { content: none; }
+        .timeline-content li::before { 
+            content: '▸'; 
+            position: absolute; 
+            left: 0; 
+            color: var(--yellow-primary); 
+            font-size: 0.7rem; 
+            top: 3px; 
+        }
+        .freelance-badge { 
+            display: inline-block; 
+            background: var(--yellow-primary); 
+            color: var(--bg-black); 
+            padding: 0.15rem 0.6rem; 
+            border-radius: 3px; 
+            font-size: 0.7rem; 
+            font-weight: 700; 
+            margin-left: 0.5rem; 
+            vertical-align: middle; 
+            animation: badgeGlow 2s ease-in-out infinite alternate;
+        }
+        @keyframes badgeGlow {
+            from { box-shadow: 0 0 5px var(--yellow-glow); }
+            to { box-shadow: 0 0 15px var(--yellow-bright); }
+        }
+
+        /* ========== PROJECTS - DRIVE LINK SECTION ========== */
+        .projects { background: var(--bg-black); }
+        .project-showcase { max-width: 1200px; margin: 0 auto; }
+        .project-card { 
+            background: var(--bg-card); 
+            border-radius: 12px; 
+            overflow: hidden; 
+            border: 1px solid rgba(245,197,24,0.2); 
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--yellow-primary), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .project-header { 
+            padding: 2rem; 
+            border-bottom: 1px solid rgba(245,197,24,0.15); 
+        }
+        .project-header h3 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 1.8rem; 
+            color: var(--yellow-primary); 
+            margin-bottom: 0.5rem; 
+            letter-spacing: 2px; 
+        }
+        .project-meta { 
+            display: flex; 
+            gap: 1.5rem; 
+            color: var(--gray); 
+            font-size: 0.85rem; 
+            flex-wrap: wrap; 
+        }
+
+        /* ========== DRIVE SECTION ========== */
+        .drive-section {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(245,197,24,0.05) 0%, transparent 50%);
+        }
+        .drive-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .drive-section h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .drive-section p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .drive-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--yellow-primary), #e6b800);
+            color: var(--bg-black);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px var(--yellow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .drive-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .drive-btn:hover::before { left: 100%; }
+        .drive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px var(--yellow-bright);
+        }
+        .drive-btn svg {
+            width: 24px; height: 24px;
+            fill: currentColor;
+        }
+        .drive-note {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .drive-note span {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulseGreen 2s infinite;
+        }
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .project-results { 
+            padding: 1.5rem 2rem; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+            gap: 1rem; 
+            background: rgba(245,197,24,0.03); 
+            border-top: 1px solid rgba(245,197,24,0.15); 
+        }
+        .result-box { 
+            background: rgba(245,197,24,0.08); 
+            padding: 1rem; 
+            border-radius: 6px; 
+            text-align: center; 
+            border: 1px solid rgba(245,197,24,0.2); 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .result-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 0;
+            background: rgba(245,197,24,0.1);
+            transition: height 0.3s;
+        }
+        .result-box:hover::before { height: 100%; }
+        .result-box:hover { 
+            transform: scale(1.04); 
+            border-color: var(--yellow-primary);
+        }
+        .result-box .number { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 2rem; 
+            color: var(--yellow-primary); 
+            letter-spacing: 2px; 
+            position: relative;
+            z-index: 1;
+        }
+        .result-box .label { 
+            font-size: 0.75rem; 
+            color: var(--gray); 
+            margin-top: 0.2rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== SERVICES ========== */
+        .services { background: var(--bg-dark); }
+        .services-grid { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 1.5rem; 
+        }
+        .service-card { 
+            background: var(--bg-card); 
+            padding: 2rem; 
+            border-radius: 8px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            transition: all 0.3s; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .service-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 2px; 
+            background: var(--yellow-primary); 
+            transform: scaleX(0); 
+            transition: transform 0.3s; 
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { 
+            transform: translateY(-4px); 
+            border-color: var(--yellow-primary); 
+            box-shadow: 0 10px 30px rgba(245,197,24,0.1);
+        }
+        .service-icon { 
+            font-size: 2rem; 
+            margin-bottom: 1rem; 
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        .service-card h3 { 
+            color: var(--yellow-primary); 
+            margin-bottom: 0.75rem; 
+            font-size: 1.1rem; 
+            font-weight: 700; 
+        }
+        .service-card p { 
+            color: var(--gray); 
+            font-size: 0.9rem; 
+        }
+        .service-features { list-style: none; margin-top: 1rem; }
+        .service-features li { 
+            padding: 0.25rem 0; 
+            color: var(--white-dim); 
+            font-size: 0.85rem; 
+            transition: all 0.3s;
+        }
+        .service-features li::before { 
+            content: '✓'; 
+            color: var(--yellow-primary); 
+            margin-right: 0.5rem; 
+            font-weight: bold; 
+        }
+        .service-card:hover .service-features li {
+            transform: translateX(5px);
+        }
+
+        /* ========== CONTACT ========== */
+        .contact { background: var(--bg-black); }
+        .contact-container { max-width: 900px; margin: 0 auto; }
+        .contact-info-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 1.5rem; 
+            margin-bottom: 2.5rem; 
+        }
+        .contact-info-card { 
+            background: var(--bg-card); 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            text-align: center; 
+            transition: all 0.3s; 
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 2px;
+            background: var(--yellow-primary);
+            transition: width 0.3s;
+        }
+        .contact-info-card:hover::before { width: 100%; }
+        .contact-info-card:hover { 
+            border-color: var(--yellow-primary); 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 25px rgba(245,197,24,0.1);
+        }
+        .contact-info-card .icon { 
+            font-size: 1.8rem; 
+            margin-bottom: 0.75rem; 
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .contact-info-card:hover .icon {
+            transform: scale(1.2);
+        }
+        .contact-info-card .label { 
+            font-size: 0.7rem; 
+            color: var(--gray); 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            margin-bottom: 0.3rem; 
+        }
+        .contact-info-card .value { 
+            color: var(--white); 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+        }
+        .contact-info-card a { 
+            color: var(--yellow-primary); 
+            text-decoration: none; 
+            transition: all 0.3s;
+        }
+        .contact-info-card a:hover {
+            text-shadow: 0 0 10px var(--yellow-glow);
+        }
+        .contact-form { 
+            background: var(--bg-card); 
+            padding: 2.5rem; 
+            border-radius: 12px; 
+            border: 1px solid rgba(245,197,24,0.15); 
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(245,197,24,0.03) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .form-group { 
+            margin-bottom: 1.25rem; 
+            position: relative;
+            z-index: 1;
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.4rem; 
+            color: var(--yellow-primary); 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            letter-spacing: 1px; 
+        }
+        .form-group input, .form-group textarea, .form-group select { 
+            width: 100%; 
+            padding: 0.9rem 1rem; 
+            background: var(--bg-black); 
+            border: 1px solid rgba(245,197,24,0.2); 
+            border-radius: 6px; 
+            color: var(--white); 
+            font-family: 'DM Sans', sans-serif; 
+            font-size: 0.9rem; 
+            transition: all 0.3s; 
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { 
+            outline: none; 
+            border-color: var(--yellow-primary); 
+            box-shadow: 0 0 15px rgba(245,197,24,0.1);
+        }
+        .form-group select option { background: var(--bg-dark); }
+        .form-group textarea { min-height: 130px; resize: vertical; }
+        .submit-btn { 
+            width: 100%; 
+            padding: 1rem; 
+            background: var(--yellow-primary); 
+            color: var(--bg-black); 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            letter-spacing: 1px; 
+            font-family: 'DM Sans', sans-serif; 
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .submit-btn:hover::after { left: 100%; }
+        .submit-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 30px var(--yellow-glow); 
+        }
+
+        /* ========== FOOTER ========== */
+        footer { 
+            background: var(--bg-dark); 
+            padding: 3rem 5%; 
+            text-align: center; 
+            border-top: 1px solid rgba(245,197,24,0.15); 
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--yellow-primary), transparent);
+            animation: shimmer 4s infinite;
+        }
+        .footer-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .social-links { 
+            display: flex; 
+            justify-content: center; 
+            gap: 2rem; 
+            margin-bottom: 2rem; 
+        }
+        .social-links a { 
+            color: var(--yellow-primary); 
+            font-size: 1.3rem; 
+            transition: all 0.3s; 
+            text-decoration: none; 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(245,197,24,0.3);
+            background: rgba(245,197,24,0.05);
+        }
+        .social-links a svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .social-links a:hover { 
+            transform: translateY(-3px) scale(1.2); 
+            text-shadow: 0 0 15px var(--yellow-glow);
+        }
+        .footer-text { 
+            color: var(--gray); 
+            font-size: 0.85rem; 
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .hero-content, .about-content, .edu-certs-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 3.5rem; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; left: 0 !important; padding-left: 3rem; text-align: left !important; }
+            .timeline-dot { left: 12px !important; right: auto !important; }
+            .timeline-item:nth-child(odd) .timeline-content li { padding-left: 1rem; padding-right: 0; text-align: left; }
+            .timeline-item:nth-child(odd) .timeline-content li::before { content: '▸'; }
+            .contact-info-grid { grid-template-columns: 1fr; }
+            .contact-form { padding: 1.5rem; }
+            .drive-btn { padding: 0.8rem 1.5rem; font-size: 0.9rem; }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .fade-in { 
+            opacity: 0; 
+            transform: translateY(25px); 
+            transition: all 0.7s ease; 
+        }
+        .fade-in.visible { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== SCROLL PROGRESS BAR ========== */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--yellow-primary), #ffd700);
+            z-index: 1001;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px var(--yellow-glow);
+        }
+
+        /* ========== TYPING EFFECT ========== */
+        .typing-text {
+            overflow: hidden;
+            border-right: 2px solid var(--yellow-primary);
+            white-space: nowrap;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+            display: inline-block;
+            max-width: 100%;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--yellow-primary); }
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Animated Particles Background -->
+<div class="particles" id="particles"></div>
+
+<nav>
+    <div class="nav-container">
+        <a href="#" class="logo">YASAR</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">☰</div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>T. Muhamad <span class="highlight">Yasar</span></h1>
+            <p class="subtitle typing-text">Digital Marketer</p>
+            <p>Results-driven Social Media Executive with hands-on experience in Meta Ads, Google Ads, and content strategy. Proven track record managing paid campaigns, optimizing ad spend, and driving measurable business growth.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Hire Me</a>
+                <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <span class="stat-number">1+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Campaigns Managed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100K+</span>
+                <span class="stat-label">People Reached</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">₹1.72</span>
+                <span class="stat-label">Avg. Cost Per 1K Reach</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="section-header">
+        <h2>About Me</h2>
+        <p>Passionate about driving digital growth</p>
+    </div>
+    <div class="about-content">
+        <div class="about-text">
+            <h3>Turning Clicks into Customers</h3>
+            <p>I specialize in creating high-performing digital marketing campaigns that deliver real business results. From political outreach for ADMK to hospitality marketing for Zeco Stays, I bring strategic thinking and hands-on execution to every project.</p>
+            <p>My approach combines creative content strategy with rigorous data analysis, ensuring every rupee of ad spend works harder for your business.</p>
+
+            <div class="skills-section">
+                <div class="skills-title">Core Skills</div>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h4>Meta Ads</h4>
+                        <p>Audience targeting, A/B testing, budget optimization, campaign management</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Google Ads</h4>
+                        <p>Search, Display, Video, Performance Max, keyword research & bidding</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>SEO & Local SEO</h4>
+                        <p>On-page, off-page, technical SEO, GMB & local search optimization</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Lead Generation</h4>
+                        <p>Funnel strategy, conversion optimization, cost-per-lead tracking</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Social Media Management</h4>
+                        <p>Content calendars, page growth, organic reach, community building</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>GMB & Local SEO</h4>
+                        <p>Google Business Profile setup, local citations, map pack rankings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section">
+                <div class="skills-title">Tools I Use</div>
+                <div class="tools-grid">
+                    <span class="tool-tag">Google Ads</span>
+                    <span class="tool-tag">Meta Ads Manager</span>
+                    <span class="tool-tag">Meta Business Suite</span>
+                    <span class="tool-tag">Claude AI</span>
+                    <span class="tool-tag">Grok AI</span>
+                    <span class="tool-tag">Canva</span>
+                    <span class="tool-tag">Google Analytics</span>
+                    <span class="tool-tag">Google Business Profile</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:var(--white);margin-bottom:1.5rem;">What I Bring</h3>
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+                <div style="background:var(--bg-card);padding:1.2rem;border-radius:8px;border:1px solid rgba(245,197,24,0.15);display:flex;align-items:flex-start;gap:1rem;transition:all 0.3s;" onmouseover="this.style.transform='translateX(8px)';this.style.borderColor='var(--yellow-primary)'" onmouseout="this.style.transform='translateX(0)';this.style.borderColor='rgba(245,197,24,0.15)'">
+                    <span style="font-size:1.5rem;flex-shrink:0;">📊</span>
+                    <div>
+                        <div style="color:var(--white);font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">Data-Driven Decisions</div>
+                        <div style="color:var(--gray);font-size:0.83rem;">Every campaign backed by analytics, not guesswork</div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-card);padding:1.2rem;border-radius:8px;border:1px solid rgba(245,197,24,0.15);display:flex;align-items:flex-start;gap:1rem;transition:all 0.3s;" onmouseover="this.style.transform='translateX(8px)';this.style.borderColor='var(--yellow-primary)'" onmouseout="this.style.transform='translateX(0)';this.style.borderColor='rgba(245,197,24,0.15)'">
+                    <span style="font-size:1.5rem;flex-shrink:0;">🎯</span>
+                    <div>
+                        <div style="color:var(--white);font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">Precision Targeting</div>
+                        <div style="color:var(--gray);font-size:0.83rem;">Reach the right audience at the right cost</div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-card);padding:1.2rem;border-radius:8px;border:1px solid rgba(245,197,24,0.15);display:flex;align-items:flex-start;gap:1rem;transition:all 0.3s;" onmouseover="this.style.transform='translateX(8px)';this.style.borderColor='var(--yellow-primary)'" onmouseout="this.style.transform='translateX(0)';this.style.borderColor='rgba(245,197,24,0.15)'">
+                    <span style="font-size:1.5rem;flex-shrink:0;">🔄</span>
+                    <div>
+                        <div style="color:var(--white);font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">Continuous Optimization</div>
+                        <div style="color:var(--gray);font-size:0.83rem;">A/B testing and ongoing refinement for best ROI</div>
+                    </div>
+                </div>
+                <div style="background:var(--bg-card);padding:1.2rem;border-radius:8px;border:1px solid rgba(245,197,24,0.15);display:flex;align-items:flex-start;gap:1rem;transition:all 0.3s;" onmouseover="this.style.transform='translateX(8px)';this.style.borderColor='var(--yellow-primary)'" onmouseout="this.style.transform='translateX(0)';this.style.borderColor='rgba(245,197,24,0.15)'">
+                    <span style="font-size:1.5rem;flex-shrink:0;">📋</span>
+                    <div>
+                        <div style="color:var(--white);font-weight:600;font-size:0.9rem;margin-bottom:0.3rem;">Clear Reporting</div>
+                        <div style="color:var(--gray);font-size:0.83rem;">Weekly/monthly reports with actionable insights</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section class="edu-certs" id="education">
+    <div class="section-header">
+        <h2>Education & Certifications</h2>
+        <p>Academic background and professional credentials</p>
+    </div>
+    <div class="edu-certs-grid">
+        <div class="edu-block fade-in">
+            <h3>Education</h3>
+            <div class="edu-item">
+                <h4>Bachelor of Arts (B.A.) — Tamil</h4>
+                <div class="inst">Thiru. A. Govindhasaamy Arts College, Tindivanam</div>
+                <div class="year">2021 – 2024</div>
+            </div>
+            <div class="edu-item">
+                <h4>HSLC — Higher Secondary</h4>
+                <div class="inst">Govt. Higher Secondary School, Endiyur</div>
+                <div class="year">2021 · 75.66%</div>
+            </div>
+        </div>
+        <div class="cert-block fade-in">
+            <h3>Certifications</h3>
+            <div class="cert-item">
+                <h4>Digital Marketing Training</h4>
+                <div class="inst">Code99 IT Academy</div>
+                <div class="year">4-Month Professional Certification Program</div>
+                <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem;">
+                    <span class="cert-badge">SEO</span>
+                    <span class="cert-badge">Google Ads</span>
+                    <span class="cert-badge">Meta Ads</span>
+                    <span class="cert-badge">GMB</span>
+                </div>
+            </div>
+            <div class="cert-item">
+                <h4>Fundamentals of Digital Marketing</h4>
+                <div class="inst">Google Digital Garage</div>
+                <div class="year">Google Certified</div>
+                <span class="cert-badge">Google Certified</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+    <div class="section-header">
+        <h2>Work Experience</h2>
+        <p>My professional journey</p>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item fade-in">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>Social Media Executive</h3>
+                <div class="company">Applied Science Corporation</div>
+                <span class="date">Duration: 1 Year · Meta Ads · PPC · Digital Marketing</span>
+                <ul>
+                    <li>Planned and executed Meta Ads campaigns for ADMK party's digital outreach</li>
+                    <li>Managed PPC campaigns with keyword research to reduce CPC and improve CTR</li>
+                    <li>Created and managed Instagram & Facebook accounts with peak-time scheduling</li>
+                    <li>Developed content calendars and monitored analytics to grow organic reach</li>
+                    <li>Conducted competitor analysis on rival political parties for data-driven strategy</li>
+                    <li>Produced weekly/monthly performance reports with actionable insights</li>
+                </ul>
+            </div>
+        </div>
+        <div class="timeline-item fade-in">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <h3>Freelance Digital Marketer <span class="freelance-badge">FREELANCE</span></h3>
+                <div class="company">Zeco Stays via Ziro Platform</div>
+                <span class="date">Freelance · Dec 2025 – Jan 2026</span>
+                <ul>
+                    <li>Managed full-cycle PPC and social media marketing for hospitality brand</li>
+                    <li>Executed Meta Ads and Google Ads targeting potential guests</li>
+                    <li>Achieved ₹1.72 cost per 1,000 reach on awareness campaigns</li>
+                    <li>Delivered measurable results in lead generation and online engagement</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS - GOOGLE DRIVE LINK VERSION -->
+<section class="projects" id="projects">
+    <div class="section-header">
+        <h2>Featured Projects</h2>
+        <p>Real campaigns, real results — Zeco Stays Freelance Project</p>
+    </div>
+    <div class="project-showcase">
+        <div class="project-card fade-in">
+            <div class="project-header">
+                <h3>Zeco Stays — Meta Ads Campaign <span class="freelance-badge">FREELANCE</span></h3>
+                <div class="project-meta">
+                    <span>🏨 Hospitality</span>
+                    <span>📱 Meta Ads Manager</span>
+                    <span>🎯 Lead Generation</span>
+                    <span>📅 Dec 2025 – Jan 2026</span>
+                </div>
+            </div>
+
+            <!-- GOOGLE DRIVE LINK SECTION -->
+            <div class="drive-section">
+                <div class="drive-icon">📁</div>
+                <h4>View All Campaign Screenshots</h4>
+                <p>Access the complete collection of 19+ campaign performance screenshots, daily analytics, and detailed results from the Zeco Stays Meta Ads project.</p>
+                <a href="https://drive.google.com/drive/u/0/folders/1EhTUbc8Eggpl6lzvul125UGPVy0YQthm" target="_blank" class="drive-btn">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.372 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    Open Google Drive
+                </a>
+                <div class="drive-note">
+                    <span></span>
+                    All 19 campaign screenshots available in high resolution
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="project-results">
+                <div class="result-box">
+                    <div class="number">112K+</div>
+                    <div class="label">Peak Single-Day Reach</div>
+                </div>
+                <div class="result-box">
+                    <div class="number">₹1.72</div>
+                    <div class="label">Cost Per 1K Reached</div>
+                </div>
+                <div class="result-box">
+                    <div class="number">19</div>
+                    <div class="label">Max Daily Conversations</div>
+                </div>
+                <div class="result-box">
+                    <div class="number">₹8.64</div>
+                    <div class="label">Lowest Cost Per Result</div>
+                </div>
+                <div class="result-box">
+                    <div class="number">18</div>
+                    <div class="label">Screenshots Documented</div>
+                </div>
+                <div class="result-box">
+                    <div class="number">Completed</div>
+                    <div class="label">Campaign Status</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-header">
+        <h2>Services</h2>
+        <p>What I can do for you</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <div class="service-icon">📱</div>
+            <h3>Meta Ads Management</h3>
+            <p>Full-funnel Facebook & Instagram advertising from awareness to conversion.</p>
+            <ul class="service-features">
+                <li>Campaign Strategy & Setup</li>
+                <li>Audience Segmentation</li>
+                <li>A/B Testing & Optimization</li>
+                <li>Performance Reporting</li>
+            </ul>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">🔍</div>
+            <h3>Google Ads</h3>
+            <p>Search, Display, and Performance Max campaigns that capture high-intent traffic.</p>
+            <ul class="service-features">
+                <li>Keyword Research & Bidding</li>
+                <li>Search Campaign Optimization</li>
+                <li>Display Network Targeting</li>
+                <li>Conversion Tracking</li>
+            </ul>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">📈</div>
+            <h3>SEO & Content</h3>
+            <p>Organic growth strategies that build long-term visibility and authority.</p>
+            <ul class="service-features">
+                <li>On-Page Optimization</li>
+                <li>Technical SEO Audits</li>
+                <li>Content Strategy</li>
+                <li>GMB & Local SEO</li>
+            </ul>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">🎯</div>
+            <h3>Lead Generation</h3>
+            <p>Targeted campaigns designed to fill your pipeline with qualified leads.</p>
+            <ul class="service-features">
+                <li>Funnel Strategy & Design</li>
+                <li>Cost-Per-Lead Optimization</li>
+                <li>Retargeting Campaigns</li>
+                <li>Lead Quality Tracking</li>
+            </ul>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">📊</div>
+            <h3>Social Media Management</h3>
+            <p>Consistent, engaging social presence that builds brand and community.</p>
+            <ul class="service-features">
+                <li>Content Calendar Creation</li>
+                <li>Peak-Time Scheduling</li>
+                <li>Community Engagement</li>
+                <li>Analytics & Growth Reports</li>
+            </ul>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">📍</div>
+            <h3>GMB & Local SEO</h3>
+            <p>Dominate local search and Google Maps for your business area.</p>
+            <ul class="service-features">
+                <li>Google Business Profile Setup</li>
+                <li>Local Citation Building</li>
+                <li>Map Pack Optimization</li>
+                <li>Review Management</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Let's discuss your next project</p>
+    </div>
+    <div class="contact-container">
+        <div class="contact-info-grid">
+            <div class="contact-info-card fade-in">
+                <div class="icon">📞</div>
+                <div class="label">Phone</div>
+                <div class="value"><a href="tel:+917548865902">+91 75488 65902</a></div>
+            </div>
+            <div class="contact-info-card fade-in">
+                <div class="icon">✉️</div>
+                <div class="label">Email</div>
+                <div class="value"><a href="mailto:yasar81203@gmail.com">yasar81203@gmail.com</a></div>
+            </div>
+            <div class="contact-info-card fade-in">
+                <div class="icon">📍</div>
+                <div class="label">Location</div>
+                <div class="value" style="color:var(--white-dim);">Tindivanam, Tamil Nadu, India</div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/muhamad-yasar-t-16005528b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" title="LinkedIn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/muhamad_yasar_007?igsh=MXFsdGJkM29oMXlqeg==" target="_blank" title="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/share/1BC2uQDx7k/" target="_blank" title="Facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </a>
+        </div>
+        <p class="footer-text">T. Muhamad Yasar — Digital Marketing Specialist · Tindivanam, Tamil Nadu</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Mobile menu
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    mobileMenu.addEventListener('click', () => {
+        const open = navLinks.style.display === 'flex';
+        navLinks.style.display = open ? 'none' : 'flex';
+        if (!open) {
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(10,10,10,0.98)';
+            navLinks.style.padding = '1.5rem 2rem';
+            navLinks.style.gap = '1rem';
+        }
+    });
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (scrollTop / scrollHeight) * 100;
+        document.getElementById('scrollProgress').style.width = scrolled + '%';
+    });
+
+    // Create floating particles
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            container.appendChild(particle);
+        }
+    }
+    createParticles();
+</script>
+</body>
+</html>
